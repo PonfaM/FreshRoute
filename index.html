@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#123a31"/>
+<meta name="description" content="FreshRoute: IoT-connected perishable shipment condition monitoring dashboard."/>
+<title>FreshRoute | IoT Control Center</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand-logo"><span class="leafmark">✳</span></div>
+      <div class="brand-copy"><strong>FreshRoute<span class="brand-period">.</span></strong><small>INTELLIGENT LOGISTICS</small></div>
+      <button class="icon-button mobile-close" id="closeSide" aria-label="Close menu">×</button>
+    </div>
+    <div class="workspace"><span class="workspace-symbol">FR</span><span><strong>Operations HQ</strong><small>Jos, Nigeria</small></span><span class="workspace-chev">⌄</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav-items" aria-label="Primary navigation">
+      <button class="nav-link active" data-nav="overview"><span class="nav-ico" data-icon="grid"></span><span>Overview</span></button>
+      <button class="nav-link" data-nav="monitoring"><span class="nav-ico" data-icon="activity"></span><span>Live monitoring</span><span class="nav-dot"></span></button>
+      <button class="nav-link" data-nav="shipments"><span class="nav-ico" data-icon="truck"></span><span>Shipments</span></button>
+      <button class="nav-link" data-nav="devices"><span class="nav-ico" data-icon="cpu"></span><span>IoT devices</span></button>
+      <button class="nav-link" data-nav="alerts"><span class="nav-ico" data-icon="bell"></span><span>Alerts</span><span class="sidebar-count" id="alertSideCount">2</span></button>
+      <button class="nav-link" data-nav="intelligence"><span class="nav-ico" data-icon="brain"></span><span>Quality intelligence</span></button>
+    </nav>
+    <div class="side-label side-label-lower">MANAGEMENT</div>
+    <nav class="nav-items"><button class="nav-link" data-nav="settings"><span class="nav-ico" data-icon="settings"></span><span>Connections & settings</span></button></nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-upgrade"><div class="upgrade-icon">✦</div><strong>Every harvest matters.</strong><p>Protect the value of your produce from farm to market.</p><button id="openConnectSide">Connect an IoT device <span>↗</span></button></div>
+    <div class="side-footer"><div class="avatar-mini">PM</div><span><strong>FreshRoute Team</strong><small>Prototype workspace</small></span><span class="more-dots">⋯</span></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button hamburger" id="openSide" aria-label="Open menu"><span data-icon="menu"></span></button><span class="breadcrumbs">Workspace <span class="crumb-chevron">›</span> <strong id="breadcrumb">Overview</strong></span></div>
+      <div class="topbar-right"><span class="top-datetime" id="today"></span><span class="mode-indicator" id="modeIndicator"><i></i> DEMO MODE</span><button class="top-icon" id="notifyButton" title="View alerts"><span data-icon="bell"></span><span class="notification-dot"></span></button><div class="avatar-top">FR</div></div>
+    </header>
+    <section class="page" id="page-overview">
+      <div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> FRESHROUTE COMMAND CENTRE</div><h1>Good to see you. <span>Let's protect every harvest.</span></h1><p>Real-time visibility into your perishable shipments, from pickup to delivery.</p></div><div class="intro-actions"><button class="button secondary" data-action="export"> <span data-icon="download"></span> Export data</button><button class="button primary" data-action="new-shipment"><span data-icon="plus"></span> New shipment</button></div></div>
+      <div class="demo-banner" id="demoBanner"><span data-icon="info"></span><span><strong>You're exploring with sample data.</strong> Switch to Live Mode to view readings from your ESP32 device.</span><button data-action="connect">Connect hardware <span>↗</span></button></div>
+      <div class="kpi-grid" id="kpis"></div>
+      <div class="dashboard-row"><section class="panel main-chart-panel"><div class="panel-top"><div><div class="subtle-kicker">ENVIRONMENTAL INTELLIGENCE</div><h2>Shipment conditions <span class="card-context">/ Live trends</span></h2></div><div class="control-group"><button class="segment active" data-metric="temp">Temperature</button><button class="segment" data-metric="humidity">Humidity</button></div></div><div class="chart-toolbar"><span class="chart-big-value" id="chartBigValue">—</span><span class="chart-subvalue" id="chartSubValue"></span><span class="chart-legend"><i class="legend-green"></i> Measured <i class="legend-light"></i> Target band</span></div><div class="trend-chart" id="trendChart"></div><div class="chart-foot"><span><span class="green-small-dot"></span> Device readings, updated as data arrives</span><button class="link-button" data-nav="monitoring">Detailed view <span>→</span></button></div></section>
+      <section class="panel journey-panel" id="journeyPanel"></section></div>
+      <div class="dashboard-row bottom-row"><section class="panel shipments-panel"><div class="panel-top section-title"><div><div class="subtle-kicker">YOUR LOGISTICS</div><h2>Active shipments</h2></div><button class="link-button" data-nav="shipments">View all <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>SHIPMENT</th><th>PRODUCT</th><th>ROUTE</th><th>CONDITION</th><th>STATUS</th></tr></thead><tbody id="shipmentRows"></tbody></table></div></section><section class="panel alerts-panel"><div class="panel-top section-title"><div><div class="subtle-kicker">NEEDS ATTENTION</div><h2>Recent alerts</h2></div><button class="link-button" data-nav="alerts">See all <span>→</span></button></div><div id="recentAlerts"></div></section></div>
+      <div class="dashboard-row bottom-row last-row"><section class="panel commodity-panel"><div class="panel-top section-title"><div><div class="subtle-kicker">BUILT FOR EVERY PERISHABLE</div><h2>Multi-commodity intelligence</h2></div><span class="beta-tag">PROFILE ENGINE · BETA</span></div><div class="commodity-grid" id="commodityGrid"></div><div class="commodity-foot">Profiles are configurable starting points; verify with commodity experts before real-world decisions.</div></section><section class="panel devices-panel"><div class="panel-top section-title"><div><div class="subtle-kicker">YOUR HARDWARE</div><h2>Connected devices</h2></div><button class="link-button" data-nav="devices">Manage <span>→</span></button></div><div id="deviceMini"></div></section></div>
+      <div class="footer-caption">FreshRoute FR-01  •  Prototype IoT platform  •  Built for smarter perishable logistics in Nigeria</div>
+    </section>
+    <section class="page other-page hidden" id="page-other"><div class="page-intro"><div><div class="eyebrow"><span class="pulse-dot"></span> FRESHROUTE / OPERATIONS</div><h1 id="otherTitle">Live monitoring</h1><p id="otherSubtitle">Explore your monitoring data.</p></div><div class="intro-actions"><button class="button secondary" data-action="export"><span data-icon="download"></span> Export readings</button><button class="button primary" data-action="connect"><span data-icon="plug"></span> IoT connection</button></div></div><div id="otherContent"></div></section>
+  </main>
+</div>
+<div class="overlay hidden" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-top"><div><div class="subtle-kicker">FRESHROUTE CONTROL CENTRE</div><h2 id="modalTitle">Create shipment</h2></div><button class="icon-button" id="modalClose" aria-label="Close dialog">×</button></div><div id="modalContent"></div></div></div>
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body></html>
